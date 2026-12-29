@@ -19,7 +19,7 @@ import (
 )
 
 // The Status tab is where the page opens: whether the device is on its network, whether Home Assistant
-// is connected to it, what goes off next, whether it is on a tailnet, what software it runs and whether
+// or ioBroker is connected to it, what goes off next, whether it is on a tailnet, what software it runs and whether
 // newer is waiting, and when this page closes.
 // A device with no screen has nowhere else to say any of it, and on every device these were spread over
 // three tabs or not said at all (nothing told whether Home Assistant was connected).
@@ -28,6 +28,10 @@ import (
 
 // statusHome is whether Home Assistant is connected to the device now; a variable for the tests.
 var statusHome = func() bool { return firstrun.HomeConnected() }
+
+// statusSystems is what is connected by name, Home Assistant or ioBroker or both, or the one to name when
+// nothing is; a variable for the tests.
+var statusSystems = func() []string { return firstrun.HomeNames() }
 
 // statusSaid is statusLine for a line whose words are one sentence of the page's, what it is about in
 // its <strong> with the rest: said is trusted HTML, made here from escaped parts.
@@ -39,9 +43,11 @@ func statusSection(w http.ResponseWriter) {
 	sectionOpen(w, "now", tr("web_status_title"))
 
 	if statusHome() {
-		statusSaid(w, "ok", tr("web_status_ha_connected"))
+		for _, name := range statusSystems() {
+			statusSaid(w, "ok", locale.ForSystem(tr("web_status_ha_connected"), name))
+		}
 	} else {
-		statusSaid(w, "bad", tr("web_status_ha_not_connected"))
+		statusSaid(w, "bad", locale.ForSystem(tr("web_status_ha_not_connected"), statusSystems()[0]))
 	}
 
 	if wifi.Available() {

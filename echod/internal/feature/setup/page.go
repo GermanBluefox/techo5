@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -1272,7 +1273,7 @@ func nameSection(w http.ResponseWriter, token string) {
 // Assistant it had, or came from somebody else's, so its key is one nobody here holds (api/adopt.go).
 func homeAssistantSection(w http.ResponseWriter, token string) {
 	until := api.Get().AdoptionOpenUntil()
-	sectionOpen(w, "adopt", "Home Assistant", adoptSummary(until, statusHome())...)
+	sectionOpen(w, "adopt", "Home Assistant", adoptSummary(until, statusHome() && slices.Contains(statusSystems(), api.HomeAssistant))...)
 	if !until.IsZero() {
 		fmt.Fprintf(w, `<p style="margin:0">%s</p>
 		 <p class="note">%s</p>`,

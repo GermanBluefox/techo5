@@ -17,6 +17,7 @@ import (
 	"github.com/HuskerMinion/techo5/echod/internal/feature/firstrun"
 	"github.com/HuskerMinion/techo5/echod/internal/feature/timezone"
 	"github.com/HuskerMinion/techo5/echod/internal/lib/hass"
+	"github.com/HuskerMinion/techo5/echod/internal/lib/locale"
 )
 
 // First run on the setup page (feature/firstrun): the same steps as a Show's screen, as forms, one
@@ -324,7 +325,7 @@ func firstRunHome(w http.ResponseWriter, form func(what, label string, primary b
 	st := firstrun.WifiStatus()
 	switch {
 	case firstrun.HomeConnected():
-		fmt.Fprintf(w, `<p>%s</p>`, tr("web_firstrun_page_ha_added"))
+		fmt.Fprintf(w, `<p>%s</p>`, locale.ForSystem(tr("web_firstrun_page_ha_added"), firstrun.HomeNames()[0]))
 		next(tr("web_firstrun_page_next"))
 		return
 	case st.Address == "":

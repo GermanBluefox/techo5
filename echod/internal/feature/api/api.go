@@ -73,6 +73,9 @@ type API struct {
 	// replies is the actions asked with an answer wanted, and where they can go (reply.go).
 	replies *replies
 
+	// systems is which home systems are connected, by name (system.go).
+	systems *systems
+
 	// mu guards nextPSK, a key for the server to take when it next listens, key, the key in force,
 	// and unkeyed, whether that is the zero key (adopt.go).
 	mu      sync.Mutex
@@ -160,7 +163,7 @@ var (
 
 func Get() *API {
 	once.Do(func() {
-		shared = &API{reconnect: make(chan struct{}, 1), replies: newReplies()}
+		shared = &API{reconnect: make(chan struct{}, 1), replies: newReplies(), systems: newSystems()}
 		component.Reconnect.Listen(func(struct{}) { shared.Reconnect() })
 		component.Relist.Listen(func(struct{}) { shared.relist.Store(true) })
 		component.Fire.Listen(func(e component.Event) { shared.fire(e) })
@@ -297,7 +300,7 @@ func (a *API) list() error {
 	// satellite's pipeline traffic, and the Bluetooth proxy's subscribe and set-mode messages.
 	// Describers go first so what they add to the entity list lands before the library's Done, after
 	// the watch on a connection that lists the entities and never asks for their states (listed.go).
-	handlers := append([]esphome.Handler{newUnsubscribed(), a.replies}, component.Default().Describers()...)
+	handlers := append([]esphome.Handler{newUnsubscribed(), a.replies, a.systems}, component.Default().Describers()...)
 	a.handler = esphome.Chain(append(append(handlers, ents), component.Default().Handlers()...)...)
 	return nil
 }

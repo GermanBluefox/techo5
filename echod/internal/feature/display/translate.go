@@ -5,11 +5,19 @@ package display
 import (
 	"strings"
 
+	"github.com/HuskerMinion/techo5/echod/internal/feature/firstrun"
 	"github.com/HuskerMinion/techo5/echod/internal/lib/locale"
 )
 
 // tr translates presentation text only. Settings IDs and option values stay stable.
 func tr(key string) string { return locale.Text(screenLang(), key) }
+
+// homeSystem is the home system the screen names: what is connected, or was last (Home Assistant or
+// ioBroker).
+func homeSystem() string { return firstrun.HomeNames()[0] }
+
+// ofSystem is a text about Home Assistant, said of homeSystem.
+func ofSystem(text string) string { return locale.ForSystem(text, homeSystem()) }
 
 // Lists are translated at draw time; their order and stored option values do not change.
 func slideshowLabels() []string { return []string{tr("ui_off"), tr("background"), tr("screensaver")} }

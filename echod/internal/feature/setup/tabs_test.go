@@ -258,6 +258,30 @@ func TestThePageOpensOnWhatIsConnected(t *testing.T) {
 	}
 }
 
+// Status names what is connected: ioBroker where that is what is, each of them when both are, and the
+// one that was there when nothing is.
+func TestStatusNamesTheSystemConnected(t *testing.T) {
+	f, c := in(t)
+	wasHome, wasSystems := statusHome, statusSystems
+	t.Cleanup(func() { statusHome, statusSystems = wasHome, wasSystems })
+	const ha, iob = "Home Assistant</strong> is connected.", "ioBroker</strong> is connected."
+
+	statusHome = func() bool { return true }
+	statusSystems = func() []string { return []string{"ioBroker"} }
+	if body := get(f, "/setup?tab=status", c).Body.String(); !strings.Contains(body, iob) || strings.Contains(body, ha) {
+		t.Error("with ioBroker alone connected, Status does not say just that")
+	}
+	statusSystems = func() []string { return []string{"Home Assistant", "ioBroker"} }
+	if body := get(f, "/setup?tab=status", c).Body.String(); !strings.Contains(body, iob) || !strings.Contains(body, ha) {
+		t.Error("with both connected, Status does not name both")
+	}
+	statusHome = func() bool { return false }
+	statusSystems = func() []string { return []string{"ioBroker"} }
+	if body := get(f, "/setup?tab=status", c).Body.String(); !strings.Contains(body, "ioBroker</strong> is not connected.") {
+		t.Error("with ioBroker gone, Status does not say so")
+	}
+}
+
 // formsInTheCode reads this package's own source for every name a form goes by: what the save handler
 // and the alarms' part of it have a case for, what a section's form is written with (hidden), and what
 // a page of its own comes back as (back). Reading the source finds the ones another build leaves out.

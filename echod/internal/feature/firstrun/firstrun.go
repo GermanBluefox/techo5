@@ -198,6 +198,7 @@ func Changed() {
 var (
 	WifiStatus     = func() wifi.Status { return wifi.Current(context.Background()) }
 	HomeConnected  = func() bool { return api.Get().Connected() }
+	HomeNames      = func() []string { return api.Get().Systems() } // by name, never empty (api/system.go)
 	Key            = func() string { return api.Get().Key() }
 	AdoptUntil     = func() time.Time { return api.Get().AdoptionOpenUntil() }
 	OpenAdoption   = func() (time.Time, error) { return api.Get().OpenAdoption() }

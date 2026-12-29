@@ -117,7 +117,7 @@ func linkWord(down string) string {
 	case linkNoWifi:
 		return tr("no_wifi")
 	case linkNoHome:
-		return tr("no_home_assistant")
+		return ofSystem(tr("no_home_assistant"))
 	case linkPortal:
 		return tr("portal_sign_in_needed")
 	}

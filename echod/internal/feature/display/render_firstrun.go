@@ -392,9 +392,9 @@ func firstRunText(v firstRunView, now time.Time) (string, []string, string) {
 	case frHome:
 		switch {
 		case v.homeJust:
-			return "Home Assistant", []string{tr("firstrun_home_added_going")}, ""
+			return homeSystem(), []string{ofSystem(tr("firstrun_home_added_going"))}, ""
 		case v.home:
-			return "Home Assistant", []string{tr("firstrun_home_added")}, ""
+			return homeSystem(), []string{ofSystem(tr("firstrun_home_added"))}, ""
 		case v.wifi.Address == "":
 			return "Home Assistant", []string{tr("firstrun_home_no_network")}, ""
 		case v.unkeyed:

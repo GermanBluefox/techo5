@@ -29,7 +29,7 @@ func failedLine(why string) string {
 	case "":
 		return ""
 	case voice.FailedNoHome:
-		return tr("voice_no_home")
+		return ofSystem(tr("voice_no_home"))
 	case voice.FailedNoAssistant:
 		return tr("voice_no_assistant")
 	case voice.FailedTimeout:

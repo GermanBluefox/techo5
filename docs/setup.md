@@ -133,7 +133,8 @@ it's on (or a short list with it, if another of the device's pages is on too), s
 **Visit**, choose **Ask to be let in**, then press **Let in from Home Assistant**.
 **Done**, at the top of the page, lets go of that browser at once, without waiting for the page to close.
 
-The page opens on **Status**. Its **Resources** card shows how busy the processor is (and how many of its
+The page opens on **Status**, which says whether Home Assistant is connected, or ioBroker, whichever
+connects to the device. Its **Resources** card shows how busy the processor is (and how many of its
 cores are on), how hot it and the Wi-Fi chip are, how much memory and storage is used, how worn the flash
 is, and the five programs using the processor most and the five holding the most memory, so a device
 that has become slow or warm says what is doing it. A program's share is of the whole processor, all
